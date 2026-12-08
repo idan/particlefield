@@ -11,6 +11,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # Optional raw HTML baked into <head> at build time, e.g.
+        # <script defer src="https://umami.example.com/script.js" data-website-id="…"></script>
+        # Shows up as an editable variable in Coolify; leave empty to disable.
+        ANALYTICS_SCRIPT: ${ANALYTICS_SCRIPT:-}
     environment:
       SERVICE_URL_WEB_80: /
     restart: unless-stopped

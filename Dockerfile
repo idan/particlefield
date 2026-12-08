@@ -11,6 +11,10 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
 COPY . .
+
+# Optional raw HTML baked into <head> at build time (e.g. an Umami/Plausible <script> tag).
+# Declared here, after the install step, so changing it doesn't invalidate the dependency cache.
+ARG ANALYTICS_SCRIPT=""
 RUN bun run build
 
 # ---------------------------------------------------------------------------

@@ -43,6 +43,21 @@ check is defined in the compose file.
 3. To use the image's built-in health check, leave the dashboard **Healthcheck** disabled. Or configure it there as an HTTP
    `GET /healthz` on port 80.
 
+### Analytics (optional)
+
+Set `ANALYTICS_SCRIPT` to raw HTML, for example an Umami tag. It gets placed in `<head>` at build time:
+
+```
+ANALYTICS_SCRIPT=<script defer src="https://umami.example.com/script.js" data-website-id="…"></script>
+```
+
+- **Coolify:** with the Compose build pack, the variable appears under **Environment Variables**
+  (it's passed as a build arg in `docker-compose.yml`). With the Dockerfile build pack, add it
+  yourself and make sure it's available at build time.
+- **Changing it:** redeploy after changing it, because it's baked into the build.
+- **Leaving it empty:** an empty or unset value adds nothing.
+- **Declaration:** the variable is declared in `src/env.ts` and used in `src/app.html`.
+
 ## Features
 
 - **14 field types**
