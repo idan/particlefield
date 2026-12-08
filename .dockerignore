@@ -1,0 +1,19 @@
+# Keep the Docker build context small and free of local/secret files.
+.git
+.github
+.vscode
+.DS_Store
+*.log
+
+node_modules
+build
+.svelte-kit
+
+# Local env files (e.g. DEV_ALLOWED_HOSTS) must never end up in an image.
+.env
+.env.*
+!.env.example
+
+Dockerfile
+docker-compose.yml
+.dockerignore

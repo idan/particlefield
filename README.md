@@ -14,6 +14,35 @@ bun run check      # type-check
 To reach the dev server from another machine (e.g. over Tailscale), copy `.env.example` to
 `.env.local` (gitignored) and set `DEV_ALLOWED_HOSTS` to a comma-separated list of hostnames.
 
+## Deploying
+
+The app builds to static files. The `Dockerfile` builds them with Bun and serves them with nginx on
+port 80. The image has a `/healthz` endpoint and a `HEALTHCHECK`, gzip compression, and long-term caching for the
+fingerprinted `/_app/immutable/` assets.
+
+```sh
+docker build -t particlefield . && docker run --rm -p 8080:80 particlefield   # http://localhost:8080
+```
+
+### Coolify
+
+**Docker Compose build pack (recommended):**
+
+1. **+ New → Public Repository** → `https://github.com/idan/particlefield`.
+2. Set the build pack to **Docker Compose**, with Docker Compose Location `/docker-compose.yml`.
+3. **Deploy.**
+
+`SERVICE_URL_WEB_80` makes Coolify generate a domain and route it to the container. You can
+replace it under **Domains**. Because the app listens on port 80, the domain needs no `:port` suffix. The health
+check is defined in the compose file.
+
+**Dockerfile build pack (alternative):**
+
+1. Choose **Dockerfile** and set **Ports Exposes** to `80`.
+2. Add your domain and deploy.
+3. To use the image's built-in health check, leave the dashboard **Healthcheck** disabled. Or configure it there as an HTTP
+   `GET /healthz` on port 80.
+
 ## Features
 
 - **14 field types**
